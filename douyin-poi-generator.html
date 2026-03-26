@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>抖音同城引流文案生成器-商家专属</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding-bottom: 20px;
+        }
+        
+        /* 顶部标题 */
+        .header {
+            background: linear-gradient(135deg, #ff0050 0%, #ff2d6f 100%);
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(255, 0, 80, 0.3);
+        }
+        
+        .header h1 {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        /* 主容器 */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        /* 操作区 */
+        .input-section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .form-label .required {
+            color: #ff0050;
+            margin-right: 3px;
+        }
+        
+        select, input[type="text"] {
+            width: 100%;
+            height: 48px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 0 15px;
+            font-size: 15px;
+            color: #333;
+            background: #fafafa;
+            outline: none;
+            transition: all 0.2s;
+        }
+        
+        select:focus, input[type="text"]:focus {
+            border-color: #ff0050;
+            background: #fff;
+        }
+        
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+        
+        /* 生成按钮 */
+        .generate-btn {
+            width: 100%;
+            height: 54px;
+            background: linear-gradient(135deg, #ff0050 0%, #ff2d6f 100%);
+            border: none;
+            border-radius: 27px;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 0, 80, 0.4);
+            transition: all 0.2s;
+            margin-top: 5px;
+        }
+        
+        .generate-btn:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 10px rgba(255, 0, 80, 0.3);
+        }
+        
+        .generate-btn:disabled {
+            background: #ccc;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+        
+        /* 结果区 */
+        .result-section {
+            display: none;
+        }
+        
+        .result-section.show {
+            display: block;
+        }
+        
+        .result-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 18px 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .result-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .result-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: #ff0050;
+            border-radius: 2px;
+            margin-right: 10px;
+        }
+        
+        .result-content {
+            background: #f8f8f8;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #444;
+        }
+        
+        .result-content:last-child {
+            margin-bottom: 0;
+        }
+        
+        .copy-btn {
+            width: 100%;
+            height: 42px;
+            background: #fff;
+            border: 1px solid #ff0050;
+            border-radius: 21px;
+            color: #ff0050;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .copy-btn:active {
+            background: #ff0050;
+            color: #fff;
+        }
+        
+        /* 标签样式 */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .tag {
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe6eb 100%);
+            color: #ff0050;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        /* 免责声明和联系方式 */
+        .footer-section {
+            text-align: center;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .footer-section p {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+        
+        /* 广告位 */
+        .ad-section {
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 30px 15px;
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .ad-text {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* 提示弹窗 */
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(0,0,0,0.8);
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 1000;
+            transition: transform 0.2s;
+            pointer-events: none;
+        }
+        
+        .toast.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        /* 输入框分组 */
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部标题 -->
+    <div class="header">
+        <h1>抖音同城引流文案生成器-商家专属</h1>
+    </div>
+    
+    <div class="container">
+        <!-- 操作区 -->
+        <div class="input-section">
+            <div class="form-group">
+                <label class="form-label"><span class="required">*</span>选择行业</label>
+                <select id="industry">
+                    <option value="">请选择行业</option>
+                    <option value="餐饮">餐饮</option>
+                    <option value="美甲">美甲</option>
+                    <option value="美发">美发</option>
+                    <option value="洗车">洗车</option>
+                    <option value="生鲜">生鲜</option>
+                    <option value="水果店">水果店</option>
+                    <option value="奶茶店">奶茶店</option>
+                    <option value="美容养生">美容养生</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label"><span class="required">*</span>店铺名称</label>
+                <input type="text" id="shopName" placeholder="例如：老火锅、美肌坊">
+            </div>
+            
+            <div class="input-row">
+                <div class="form-group">
+                    <label class="form-label"><span class="required">*</span>核心优惠</label>
+                    <input type="text" id="discount" placeholder="例如：98元双人餐">
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><span class="required">*</span>所在商圈</label>
+                    <input type="text" id="location" placeholder="例如：光谷步行街">
+                </div>
+            </div>
+            
+            <button class="generate-btn" onclick="generateContent()">一键生成同城引流文案</button>
+        </div>
+        
+        <!-- 结果区 -->
+        <div class="result-section" id="resultSection">
+            <!-- 爆款团购标题 -->
+            <div class="result-card">
+                <div class="result-title">爆款团购标题（3条）</div>
+                <div id="titlesContainer"></div>
+            </div>
+            
+            <!-- 同城口播文案 -->
+            <div class="result-card">
+                <div class="result-title">同城口播文案（2段）</div>
+                <div id="scriptsContainer"></div>
+            </div>
+            
+            <!-- 精准同城标签 -->
+            <div class="result-card">
+                <div class="result-title">精准同城标签（10个）</div>
+                <div class="tags-container" id="tagsContainer"></div>
+                <button class="copy-btn" onclick="copyTags()">一键复制全部标签</button>
+            </div>
+        </div>
+        
+        <!-- 免责声明和联系方式 -->
+        <div class="footer-section">
+            <p>本工具免费，生成内容仅供参考</p>
+            <p>代运营/定制文案 📱 15502070448</p>
+        </div>
+        
+        <!-- 广告位 -->
+        <div class="ad-section">
+            <div class="ad-text">广告位：对接抖音广告联盟/穿山甲</div>
+        </div>
+    </div>
+    
+    <!-- 提示弹窗 -->
+    <div class="toast" id="toast"></div>
+    
+    <script>
+        // 行业预设数据 - 每个行业都有专属模板
+        const industryData = {
+            '餐饮': {
+                emotionWords: ['吃到撑', '太值了', '爆好吃', '必打卡', '排队也要吃', '绝了', '正宗', '地道'],
+                titleTemplates: [
+                    '[商圈][优惠]餐饮！吃到撑！',
+                    '[商圈]这家[店铺名][优惠]！太值了！',
+                    '[优惠]就在[商圈]！爆好吃！'
+                ],
+                scriptFriendly: '[商圈]的家人们，咱家[店铺名][优惠]来了！包含锅底+4荤3素，就在[商圈]，团购链接在左下角，直接拍！',
+                scriptUrgent: '住在[商圈]附近的宝子们注意了！[店铺名]现在[优惠]，手慢无！[商圈]美食必打卡，最后50份，左下角赶紧团！',
+                tagTemplates: [
+                    '#[城市][商圈]美食',
+                    '#[商圈]餐饮',
+                    '#[城市]同城美食',
+                    '#[优惠]',
+                    '#[商圈]美食探店',
+                    '#[城市]火锅',
+                    '#[商圈]探店',
+                    '#[城市]本地生活',
+                    '#美食推荐',
+                    '#[商圈]好店'
+                ]
+            },
+            '美甲': {
+                emotionWords: ['美翻了', '太仙了', '显白神器', '绝绝子', '高级感', '精致', '温柔', '气质'],
+                titleTemplates: [
+                    '[商圈][优惠]美甲！美翻了！',
+                    '[商圈]这家[店铺名][优惠]！太仙了！',
+                    '[优惠]美甲就在[商圈]！显白神器！'
+                ],
+                scriptFriendly: '[商圈]的姐妹们，[店铺名][优惠]不限款式啦！纯色/跳色/钻款随便选，就在[商圈]，想变美的赶紧冲！',
+                scriptUrgent: '住在[商圈]附近的宝子们！[店铺名]现在[优惠]，名额只剩30个！[商圈]美甲必打卡，想做美甲的赶紧约！',
+                tagTemplates: [
+                    '#[城市][商圈]美甲',
+                    '#[商圈]美甲店',
+                    '#[城市]同城美甲',
+                    '#[优惠]',
+                    '#[商圈]美甲推荐',
+                    '#[城市]显白美甲',
+                    '#[商圈]美睫',
+                    '#[城市]本地生活',
+                    '#美甲分享',
+                    '#[商圈]变美'
+                ]
+            },
+            '美发': {
+                emotionWords: ['换头了', '气质up', '显脸小', '高级感', '减龄', '时尚', '潮流', '专业'],
+                titleTemplates: [
+                    '[商圈][优惠]美发！换头了！',
+                    '[商圈]这家[店铺名][优惠]！气质up！',
+                    '[优惠]就在[商圈]！显脸小！'
+                ],
+                scriptFriendly: '[商圈]的家人们，[店铺名][优惠]来了！首席设计师亲自操刀，染烫剪都可以，就在[商圈]，想换发型的赶紧约！',
+                scriptUrgent: '[商圈]附近的宝子们！[店铺名]现在[优惠]，仅限本周！[商圈]美发天花板，想变美的别犹豫，左下角赶紧预约！',
+                tagTemplates: [
+                    '#[城市][商圈]美发',
+                    '#[商圈]美发店',
+                    '#[城市]同城美发',
+                    '#[优惠]',
+                    '#[商圈]发型设计',
+                    '#[城市]显白发色',
+                    '#[商圈]减龄发型',
+                    '#[城市]本地生活',
+                    '#发型推荐',
+                    '#[商圈]变美'
+                ]
+            },
+            '洗车': {
+                emotionWords: ['焕然一新', '干净到发光', '专业', '细致', '超值', '省心', '放心', '靠谱'],
+                titleTemplates: [
+                    '[商圈][优惠]洗车！焕然一新！',
+                    '[商圈]这家[店铺名][优惠]！干净到发光！',
+                    '[优惠]洗车就在[商圈]！专业！'
+                ],
+                scriptFriendly: '[商圈]的车主们，[店铺名][优惠]来了！内外精洗+轮毂清洁，就在[商圈]，赶紧把爱车开过来洗洗！',
+                scriptUrgent: '[商圈]的车主注意了！[店铺名]现在[优惠]，仅限前100名！[商圈]专业洗车，想给爱车做个SPA的赶紧来！',
+                tagTemplates: [
+                    '#[城市][商圈]洗车',
+                    '#[商圈]洗车店',
+                    '#[城市]同城洗车',
+                    '#[优惠]',
+                    '#[商圈]汽车美容',
+                    '#[城市]精致洗车',
+                    '#[商圈]汽车保养',
+                    '#[城市]本地生活',
+                    '#洗车推荐',
+                    '#[商圈]爱车'
+                ]
+            },
+            '生鲜': {
+                emotionWords: ['新鲜到爆', '品质保证', '超值', '正宗', '原产地', '现摘现发', '鲜嫩', '有机'],
+                titleTemplates: [
+                    '[商圈][优惠]生鲜！新鲜到爆！',
+                    '[商圈]这家[店铺名][优惠]！品质保证！',
+                    '[优惠]生鲜就在[商圈]！超值！'
+                ],
+                scriptFriendly: '[商圈]的家人们，[店铺名][优惠]来了！原产地直供，新鲜度爆表，就在[商圈]，赶紧来挑新鲜食材！',
+                scriptUrgent: '[商圈]附近的宝子们！[店铺名]现在[优惠]，今天刚到的新货！[商圈]优质生鲜，手慢就被抢光了，赶紧来！',
+                tagTemplates: [
+                    '#[城市][商圈]生鲜',
+                    '#[商圈]生鲜店',
+                    '#[城市]同城生鲜',
+                    '#[优惠]',
+                    '#[商圈]新鲜食材',
+                    '#[城市]优质生鲜',
+                    '#[商圈]同城配送',
+                    '#[城市]本地生活',
+                    '#生鲜推荐',
+                    '#[商圈]好店'
+                ]
+            },
+            '水果店': {
+                emotionWords: ['甜到心坎', '新鲜爆汁', '当季限定', '超值', '品质', '香甜', '饱满', '新鲜'],
+                titleTemplates: [
+                    '[商圈][优惠]水果！甜到心坎！',
+                    '[商圈]这家[店铺名][优惠]！新鲜爆汁！',
+                    '[优惠]就在[商圈]！当季限定！'
+                ],
+                scriptFriendly: '[商圈]的家人们，[店铺名][优惠]来了！当季新鲜水果，个个饱满多汁，就在[商圈]，实现水果自由啦！',
+                scriptUrgent: '[商圈]附近的宝子们！[店铺名]现在[优惠]，刚到的新货！[商圈]精品水果店，喜欢吃水果的千万别错过！',
+                tagTemplates: [
+                    '#[城市][商圈]水果',
+                    '#[商圈]水果店',
+                    '#[城市]同城水果',
+                    '#[优惠]',
+                    '#[商圈]新鲜水果',
+                    '#[城市]当季水果',
+                    '#[商圈]水果自由',
+                    '#[城市]本地生活',
+                    '#水果推荐',
+                    '#[商圈]好店'
+                ]
+            },
+            '奶茶店': {
+                emotionWords: ['好喝到哭', '神仙口感', '夏日必备', '爆款', '网红', '清爽', '治愈', '绝配'],
+                titleTemplates: [
+                    '[商圈][优惠]奶茶！好喝到哭！',
+                    '[商圈]这家[店铺名][优惠]！神仙口感！',
+                    '[优惠]就在[商圈]！夏日必备！'
+                ],
+                scriptFriendly: '[商圈]的家人们，[店铺名][优惠]来了！招牌奶茶+小料随便加，就在[商圈]，快来喝一杯吧！',
+                scriptUrgent: '[商圈]附近的宝子们！[店铺名]现在[优惠]，第二杯半价！[商圈]网红奶茶店，想喝的赶紧冲！',
+                tagTemplates: [
+                    '#[城市][商圈]奶茶',
+                    '#[商圈]奶茶店',
+                    '#[城市]同城奶茶',
+                    '#[优惠]',
+                    '#[商圈]网红奶茶',
+                    '#[城市]夏日饮品',
+                    '#[商圈]奶茶控',
+                    '#[城市]本地生活',
+                    '#奶茶推荐',
+                    '#[商圈]打卡'
+                ]
+            },
+            '美容养生': {
+                emotionWords: ['变美秘籍', '放松身心', '效果显著', '专业', '舒适', '焕颜', '养生', '呵护'],
+                titleTemplates: [
+                    '[商圈][优惠]美容！变美秘籍！',
+                    '[商圈]这家[店铺名][优惠]！放松身心！',
+                    '[优惠]就在[商圈]！效果显著！'
+                ],
+                scriptFriendly: '[商圈]的姐妹们，[店铺名][优惠]来了！专业护肤+身体护理，就在[商圈]，给自己放个假吧！',
+                scriptUrgent: '[商圈]附近的宝子们！[店铺名]现在[优惠]，体验价仅限本周！[商圈]美容养生天花板，想变美的赶紧约！',
+                tagTemplates: [
+                    '#[城市][商圈]美容',
+                    '#[商圈]美容院',
+                    '#[城市]同城美容',
+                    '#[优惠]',
+                    '#[商圈]皮肤管理',
+                    '#[城市]美容养生',
+                    '#[商圈]养生馆',
+                    '#[城市]本地生活',
+                    '#美容推荐',
+                    '#[商圈]变美'
+                ]
+            }
+        };
+        
+        // 生成内容
+        function generateContent() {
+            const industry = document.getElementById('industry').value;
+            const shopName = document.getElementById('shopName').value.trim();
+            const discount = document.getElementById('discount').value.trim();
+            const location = document.getElementById('location').value.trim();
+            
+            // 验证输入
+            if (!industry || !shopName || !discount || !location) {
+                showToast('请补全店铺信息');
+                return;
+            }
+            
+            const data = industryData[industry];
+            const city = location.substring(0, 2);
+            
+            // 生成标题
+            generateTitles(location, discount, industry, shopName, data);
+            
+            // 生成口播文案
+            generateScripts(location, discount, industry, shopName, data);
+            
+            // 生成标签
+            generateTags(location, discount, industry, shopName, city, data);
+            
+            // 显示结果区
+            document.getElementById('resultSection').classList.add('show');
+            
+            // 滚动到结果区
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // 替换模板变量
+        function replaceTemplate(template, location, discount, shopName, city) {
+            return template
+                .replace(/\[商圈\]/g, location)
+                .replace(/\[优惠\]/g, discount)
+                .replace(/\[店铺名\]/g, shopName)
+                .replace(/\[城市\]/g, city);
+        }
+        
+        // 生成爆款标题
+        function generateTitles(location, discount, industry, shopName, data) {
+            const city = location.substring(0, 2);
+            const titles = data.titleTemplates.map(template => 
+                replaceTemplate(template, location, discount, shopName, city)
+            );
+            
+            const container = document.getElementById('titlesContainer');
+            container.innerHTML = '';
+            
+            titles.forEach((title, index) => {
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <div class="result-content">${title}</div>
+                    <button class="copy-btn" onclick="copyText('${title.replace(/'/g, "\\'")}')">一键复制</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        // 生成口播文案
+        function generateScripts(location, discount, industry, shopName, data) {
+            const city = location.substring(0, 2);
+            const scripts = [
+                replaceTemplate(data.scriptFriendly, location, discount, shopName, city),
+                replaceTemplate(data.scriptUrgent, location, discount, shopName, city)
+            ];
+            
+            const container = document.getElementById('scriptsContainer');
+            container.innerHTML = '';
+            
+            scripts.forEach((script, index) => {
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <div class="result-content">${script}</div>
+                    <button class="copy-btn" onclick="copyText('${script.replace(/'/g, "\\'")}')">一键复制</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        // 生成标签
+        function generateTags(location, discount, industry, shopName, city, data) {
+            const tags = data.tagTemplates.map(template => 
+                replaceTemplate(template, location, discount, shopName, city)
+            );
+            
+            const container = document.getElementById('tagsContainer');
+            container.innerHTML = '';
+            
+            tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'tag';
+                span.textContent = tag;
+                container.appendChild(span);
+            });
+            
+            // 保存标签用于复制
+            window.currentTags = tags.join(' ');
+        }
+        
+        // 复制文本
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('复制成功，直接粘贴到抖音发布');
+            }).catch(() => {
+                // 降级方案
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('复制成功，直接粘贴到抖音发布');
+            });
+        }
+        
+        // 复制所有标签
+        function copyTags() {
+            if (window.currentTags) {
+                copyText(window.currentTags);
+            }
+        }
+        
+        // 显示提示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
